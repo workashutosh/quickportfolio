@@ -382,13 +382,86 @@
   @media (max-width: 600px) {
     .ai-cell .stage { padding: 12px; }
     .win-bar { white-space: nowrap; gap: 8px; padding: 9px 12px; }
-    .win-bar .dots, #zRun, #ckCtx { display: none; }
+    .win-bar .dots, #zRun, #ckCtx, #apBatch { display: none; }
     .run-state { white-space: nowrap; }
     .zbody { grid-template-columns: 1fr; padding: 14px; }
     .canvas-wrap { max-width: 240px; width: 100%; margin: 0 auto; }
     .chat { padding: 14px; min-height: 420px; }
     .doc { grid-template-columns: 18px minmax(0, 1fr) 34px; }
     .doc .bar { display: none; }
+  }
+
+  /* ---------- Accounts payable pipeline ---------- */
+  .pcell.feature { grid-column: 1 / -1; border-right: 0 !important; }
+  .feature .stage { padding: 24px; }
+  .ap-win .win-bar .pill-n { font: 11.5px var(--mono); color: var(--fg-2); }
+  .flow { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.1fr) minmax(0, 1fr); gap: 30px; align-items: center; padding: 28px 22px 22px; }
+  .flow svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 0; }
+  .wires .w { fill: none; stroke: var(--line); stroke-width: 1.5; }
+  .wires .f { fill: none; stroke: var(--green-btn); stroke-width: 1.5; stroke-dasharray: 3 9; opacity: .55; animation: flowdash 1.2s linear infinite; }
+  @keyframes flowdash { to { stroke-dashoffset: -24; } }
+  .wires .pk { fill: var(--green-btn); }
+  .wires .pk.b { fill: var(--blue); }
+  .node { position: relative; z-index: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; transition: border-color .25s, box-shadow .25s; }
+  .node.hit { border-color: var(--green-btn); box-shadow: 0 0 0 3px var(--green-soft); }
+  .node .k { display: flex; align-items: center; gap: 6px; font: 11px var(--mono); color: var(--fg-2); margin-bottom: 6px; }
+  .node .k svg { width: 12px; height: 12px; fill: currentColor; }
+  .node h5 { margin: 0; font-size: 14px; font-weight: 600; color: var(--fg); line-height: 1.3; }
+  .node small { display: block; font-size: 12px; color: var(--fg-2); margin-top: 2px; }
+  .node .cnt { display: block; margin-top: 10px; font: 500 20px/1 var(--mono); color: var(--fg); letter-spacing: -0.02em; }
+  .node .cnt.amt { font-size: 15px; }
+  .node.done-node .cnt { color: var(--green); }
+  .levels { display: flex; flex-direction: column; gap: 4px; margin-top: 9px; }
+  .lv { display: flex; align-items: center; gap: 6px; font: 11px var(--mono); color: var(--fg-2); }
+  .lv::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--line); box-sizing: border-box; flex: none; transition: background-color .15s, border-color .15s; }
+  .lv.on { color: var(--fg); }
+  .lv.on::before { background: var(--green-btn) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'/%3E%3C/svg%3E") center / 8px no-repeat; border-color: var(--green-btn); }
+  .bankcol { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; }
+  .bank { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 46px; padding: 0 12px; background: #fff; border: 1px solid var(--line); border-radius: 8px; transition: border-color .2s, box-shadow .2s; }
+  .bank img { height: 20px; width: auto; max-width: 92px; display: block; }
+  .bank img.lg-yes { height: 30px; }
+  .bank img.lg-axis { height: 26px; max-width: 84px; }
+  .bank img.lg-sbi { height: 22px; }
+  .bank .n { font: 11px var(--mono); color: #59636e; white-space: nowrap; }
+  .bank.hit { border-color: var(--green-btn); box-shadow: 0 0 0 3px var(--green-soft); }
+  .ap-foot { display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-top: 1px solid var(--line-2); font: 12px var(--mono); color: var(--fg-2); background: var(--bg-2); }
+  .ap-foot .prog { flex: 1; height: 6px; border-radius: 3px; background: var(--line-2); overflow: hidden; }
+  .ap-foot .prog i { display: block; height: 100%; width: 0; background: var(--green-btn); border-radius: 3px; transition: width .3s; }
+  .ap-foot b { color: var(--fg); font-weight: 500; }
+  .feature-info { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .bank-strip { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .bank-strip .hd { padding: 10px 14px; font: 12px var(--mono); color: var(--fg-2); border-bottom: 1px solid var(--line); background: var(--bg-2); }
+  .bank-strip .logos { display: grid; grid-template-columns: 1fr 1fr; background: #fff; }
+  .bank-strip .logos span { display: grid; place-items: center; height: 64px; border-top: 1px solid #e6eaef; }
+  .bank-strip .logos span:nth-child(odd) { border-right: 1px solid #e6eaef; }
+  .bank-strip .logos span:nth-child(-n+2) { border-top: 0; }
+  .bank-strip .logos img { height: 26px; width: auto; max-width: 78%; }
+  .bank-strip .logos img.lg-yes { height: 40px; }
+  .bank-strip .logos img.lg-axis { height: 40px; }
+  .bank-strip .logos img.lg-sbi { height: 30px; }
+
+  @media (max-width: 1100px) {
+    .flow { gap: 28px; padding: 24px 18px 18px; }
+    .bank img { height: 16px; }
+    .feature-info { grid-template-columns: 1fr; gap: 28px; }
+  }
+  @media (max-width: 1180px) {
+    .flow { grid-template-columns: 1fr 1fr; gap: 26px; }
+    .flow > .node, .flow > .bankcol { grid-column: 1 / -1; }
+    .flow > .node { max-width: 420px; width: 100%; justify-self: center; }
+    .bankcol { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 520px; width: 100%; justify-self: center; }
+  }
+  @media (max-width: 860px) {
+    .flow { grid-template-columns: 1fr; gap: 26px; }
+    .bankcol { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .bank img { height: 18px; }
+  }
+  @media (max-width: 600px) {
+    .feature .stage { padding: 12px; }
+    .flow { padding: 18px 14px 14px; }
+    .bank { padding: 0 8px; }
+    .bank .n { display: none; }
+    .bank { justify-content: center; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -551,10 +624,53 @@
     <div class="sec-title">
       <span class="eyebrow">02 / client work</span>
       <h2>Built for real businesses</h2>
-      <p>ERPs, CRMs and websites I've designed, built and shipped end to end — from database to deployment.</p>
+      <p>Payables platforms, ERPs, CRMs and websites I've designed, built and shipped end to end — from database to deployment.</p>
     </div>
 
     <div class="pgrid band">
+
+      <!-- Accounts payable -->
+      <article class="pcell feature">
+        <div class="stage">
+          <div class="win ap-win" id="ap">
+            <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><b>payables</b><span class="pill-n" id="apBatch">bulk payout · batch #0427</span><span class="sp"></span><span class="run-state" id="apState"><span class="spin"></span><span id="apStateTxt">Processing</span></span></div>
+            <div class="flow" id="apFlow">
+              <svg class="wires" id="apWires" aria-hidden="true"></svg>
+              <div class="node" data-n="inv"><div class="k"><svg viewBox="0 0 16 16"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.062V4.25c0 .138.112.25.25.25h2.688Z"/></svg>01 · capture</div><h5>Vendor invoices</h5><small>bills from every client</small><span class="cnt" id="apInv">0</span></div>
+              <div class="node" data-n="apr"><div class="k"><svg viewBox="0 0 16 16"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/></svg>02 · verify</div><h5>Bill review</h5><small>checked by the CA team</small><span class="cnt" id="apApr">0</span></div>
+              <div class="node" data-n="bat"><div class="k"><svg viewBox="0 0 16 16"><path d="M7.66 1.08a.75.75 0 0 1 .68 0l6.5 3.25a.75.75 0 0 1 0 1.34l-6.5 3.25a.75.75 0 0 1-.68 0l-6.5-3.25a.75.75 0 0 1 0-1.34ZM3.43 5 8 7.29 12.57 5 8 2.71Zm-2.1 3.66a.75.75 0 0 1 1.01-.33L8 11.16l5.66-2.83a.75.75 0 1 1 .68 1.34l-6 3a.75.75 0 0 1-.68 0l-6-3a.75.75 0 0 1-.33-1.01Z"/></svg>03 · batch</div><h5>Bulk payout</h5><small>one batch, many vendors</small><span class="cnt amt" id="apAmt">₹0</span></div>
+              <div class="node" data-n="pay"><div class="k"><svg viewBox="0 0 16 16"><path d="M7.47.22a.75.75 0 0 1 1.06 0c1.6 1.42 3.4 2.03 5.72 2.03.41 0 .75.34.75.75v4.5c0 4.04-2.33 6.94-6.74 8.46a.75.75 0 0 1-.52 0C3.33 14.44 1 11.54 1 7.5V3c0-.41.34-.75.75-.75 2.32 0 4.12-.61 5.72-2.03ZM2.5 3.73V7.5c0 3.24 1.78 5.57 5.5 6.95 3.72-1.38 5.5-3.71 5.5-6.95V3.73A9.6 9.6 0 0 1 8 1.74a9.6 9.6 0 0 1-5.5 1.99Zm8.28 2.55a.75.75 0 0 1 0 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0l-1.75-1.75a.75.75 0 1 1 1.06-1.06L7 9l2.72-2.72a.75.75 0 0 1 1.06 0Z"/></svg>04 · authorise</div><h5>Payment approval</h5><small>multi-level sign-off</small>
+                <div class="levels" id="apLv"><span class="lv">L1 maker</span><span class="lv">L2 checker</span><span class="lv">L3 approver</span></div>
+                <span class="cnt" id="apPay">0</span></div>
+              <div class="bankcol">
+                <div class="bank" data-n="b0"><img src="assets/banks/icici.svg" alt="ICICI Bank"><span class="n" id="apB0">0 paid</span></div>
+                <div class="bank" data-n="b1"><img src="assets/banks/yes-bank.svg" class="lg-yes" alt="Yes Bank"><span class="n" id="apB1">0 paid</span></div>
+                <div class="bank" data-n="b2"><img src="assets/banks/axis.svg" class="lg-axis" alt="Axis Bank"><span class="n" id="apB2">0 paid</span></div>
+                <div class="bank" data-n="b3"><img src="assets/banks/sbi.svg" class="lg-sbi" alt="State Bank of India"><span class="n" id="apB3">0 paid</span></div>
+              </div>
+              <div class="node done-node" data-n="paid"><div class="k"><svg viewBox="0 0 16 16"><path d="M0 1.75A.75.75 0 0 1 .75 1h4.253c1.227 0 2.317.59 3 1.501A3.743 3.743 0 0 1 11.006 1h4.245a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75h-4.507a2.25 2.25 0 0 0-1.591.659l-.622.621a.75.75 0 0 1-1.06 0l-.622-.621A2.25 2.25 0 0 0 5.258 13H.75a.75.75 0 0 1-.75-.75Zm7.251 10.324.004-5.073-.002-2.253A2.25 2.25 0 0 0 5.003 2.5H1.5v9h3.757a3.75 3.75 0 0 1 1.994.574ZM8.755 4.75l-.004 7.322a3.752 3.752 0 0 1 1.992-.572H14.5v-9h-3.495a2.25 2.25 0 0 0-2.25 2.25Z"/></svg>06 · reconcile</div><h5>Paid &amp; reconciled</h5><small>status back from bank</small><span class="cnt" id="apPaid">0</span></div>
+            </div>
+            <div class="ap-foot"><span><b id="apDone">0</b> / <span id="apTotal">24</span> payouts</span><span class="prog"><i id="apProg"></i></span><span id="apSum">₹0 paid</span></div>
+          </div>
+        </div>
+        <div class="feature-info">
+          <div class="pinfo">
+            <h3>Accounts payable &amp; bulk payouts for CAs</h3>
+            <div class="who">Fintech · for chartered accountants &amp; accounting teams</div>
+            <p>Accounts payable software built for CAs and accountants who manage vendor payments for their clients. Bills are captured and reviewed by the CA team, grouped into a bulk payout, and every payment passes a multi-level approval — maker, checker and approver — before anything is released. Hundreds of vendors are then paid in one go — sent straight from the bank account through direct integrations with ICICI Bank, Yes Bank, Axis Bank and SBI. Payment status comes back from the bank, so every payout is tracked and reconciled without anyone logging into net banking.</p>
+            <div class="facts"><span class="fact"><b>●</b> integrated banking</span><span class="fact">bulk payouts</span><span class="fact">multi-level payment approval</span><span class="fact">reconciliation</span></div>
+          </div>
+          <div class="bank-strip">
+            <div class="hd">integrated banks</div>
+            <div class="logos">
+              <span><img src="assets/banks/icici.svg" alt="ICICI Bank"></span>
+              <span><img src="assets/banks/yes-bank.svg" class="lg-yes" alt="Yes Bank"></span>
+              <span><img src="assets/banks/axis.svg" class="lg-axis" alt="Axis Bank"></span>
+              <span><img src="assets/banks/sbi.svg" class="lg-sbi" alt="State Bank of India"></span>
+            </div>
+          </div>
+        </div>
+      </article>
 
       <!-- Go Solar -->
       <article class="pcell">
@@ -976,6 +1092,120 @@
         else if (!e.isIntersecting && active) { active = false; clear(); }
       });
     }, { threshold: 0.25 }).observe(root);
+  })();
+
+  // ---------- Accounts payable: bulk payout pipeline ----------
+  (function () {
+    var win = document.getElementById('ap'); if (!win) return;
+    var flow = document.getElementById('apFlow'), svg = document.getElementById('apWires');
+    var NS = 'http://www.w3.org/2000/svg';
+    function el(n) { return flow.querySelector('[data-n="' + n + '"]'); }
+    var E = [['inv', 'apr'], ['apr', 'bat'], ['bat', 'pay'], ['pay', 'b0'], ['pay', 'b1'], ['pay', 'b2'], ['pay', 'b3'], ['b0', 'paid'], ['b1', 'paid'], ['b2', 'paid'], ['b3', 'paid']];
+    var paths = [];
+    function geom() {
+      var fr = flow.getBoundingClientRect();
+      svg.setAttribute('viewBox', '0 0 ' + fr.width + ' ' + fr.height);
+      svg.innerHTML = '';
+      paths = E.map(function (e) {
+        var a = el(e[0]).getBoundingClientRect(), b = el(e[1]).getBoundingClientRect(), d;
+        var ax = a.left - fr.left, ay = a.top - fr.top, bx = b.left - fr.left, by = b.top - fr.top;
+        if (b.left >= a.right - 2) {
+          var x1 = ax + a.width, y1 = ay + a.height / 2, x2 = bx, y2 = by + b.height / 2, m = (x1 + x2) / 2;
+          d = 'M' + x1 + ' ' + y1 + ' C' + m + ' ' + y1 + ' ' + m + ' ' + y2 + ' ' + x2 + ' ' + y2;
+        } else {
+          var X1 = ax + a.width / 2, Y1 = ay + a.height, X2 = bx + b.width / 2, Y2 = by, M = (Y1 + Y2) / 2;
+          d = 'M' + X1 + ' ' + Y1 + ' C' + X1 + ' ' + M + ' ' + X2 + ' ' + M + ' ' + X2 + ' ' + Y2;
+        }
+        var w = document.createElementNS(NS, 'path'); w.setAttribute('d', d); w.setAttribute('class', 'w'); svg.appendChild(w);
+        var f = document.createElementNS(NS, 'path'); f.setAttribute('d', d); f.setAttribute('class', 'f'); svg.appendChild(f);
+        return w;
+      });
+    }
+    var $ = function (id) { return document.getElementById(id); };
+    var TOTAL = 24, batch = 427, st, active = false, timers = [], raf = 0, packets = [];
+    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function inr(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+    var lvs = document.querySelectorAll('#apLv .lv'), lvT = [];
+    function approveLevels() {
+      lvT.forEach(clearTimeout); lvT = [];
+      lvs.forEach(function (l) { l.classList.remove('on'); });
+      lvs.forEach(function (l, i) { lvT.push(setTimeout(function () { l.classList.add('on'); }, 60 + i * 210)); });
+    }
+    function flash(node) { node.classList.add('hit'); setTimeout(function () { node.classList.remove('hit'); }, 260); }
+    function reset() {
+      st = { inv: 0, apr: 0, amt: 0, pay: 0, paid: 0, sum: 0, banks: [0, 0, 0, 0], spawned: 0 };
+      $('apBatch').textContent = 'bulk payout · batch #0' + batch;
+      $('apState').classList.remove('done'); $('apStateTxt').textContent = 'Processing';
+      $('apTotal').textContent = TOTAL; render();
+    }
+    function render() {
+      $('apInv').textContent = st.inv; $('apApr').textContent = st.apr; $('apAmt').textContent = inr(st.amt); $('apPay').textContent = st.pay;
+      $('apPaid').textContent = st.paid; $('apDone').textContent = st.paid; $('apSum').textContent = inr(st.sum) + ' paid';
+      $('apProg').style.width = (100 * st.paid / TOTAL) + '%';
+      for (var i = 0; i < 4; i++) $('apB' + i).textContent = st.banks[i] + ' paid';
+    }
+    // a packet walks a list of edges; callbacks fire on arrival at each node
+    function spawn() {
+      var bank = (Math.random() * 4) | 0, amt = (Math.round((8000 + Math.random() * 232000) / 100) * 100);
+      var dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', 4); dot.setAttribute('class', 'pk'); svg.appendChild(dot);
+      var legs = [
+        { e: 0, ms: 650, done: function () { st.apr++; flash(el('apr')); } },
+        { e: 1, ms: 650, done: function () { st.amt += amt; flash(el('bat')); } },
+        { e: 2, ms: 600, done: function () { approveLevels(); } },
+        { e: 2, wait: 720, done: function () { st.pay++; flash(el('pay')); } },
+        { e: 3 + bank, ms: 720, done: function () { st.banks[bank]++; flash(el('b' + bank)); } },
+        { e: 7 + bank, ms: 650, done: function () { st.paid++; st.sum += amt; flash(el('paid')); if (st.paid === TOTAL) finish(); } }
+      ];
+      st.inv++; flash(el('inv')); render();
+      packets.push({ dot: dot, legs: legs, i: 0, t0: performance.now() });
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+    function tick(now) {
+      raf = 0;
+      packets = packets.filter(function (p) {
+        var leg = p.legs[p.i], path = paths[leg.e];
+        if (!path) { p.dot.remove(); return false; }
+        var k = leg.wait ? Math.min(1, (now - p.t0) / leg.wait) : Math.min(1, (now - p.t0) / leg.ms);
+        var e = leg.wait ? 1 : (k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+        var pt = path.getPointAtLength(e * path.getTotalLength());
+        p.dot.setAttribute('cx', pt.x); p.dot.setAttribute('cy', pt.y);
+        if (k >= 1) {
+          leg.done(); render(); p.i++; p.t0 = now;
+          if (p.i === 4) p.dot.setAttribute('class', 'pk b');
+          if (p.i >= p.legs.length) { p.dot.remove(); return false; }
+        }
+        return true;
+      });
+      if (packets.length && active) raf = requestAnimationFrame(tick);
+    }
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function run() {
+      reset();
+      for (var i = 0; i < TOTAL; i++) later(function () { if (active) spawn(); }, 200 + i * 380);
+    }
+    function finish() {
+      $('apState').classList.add('done'); $('apStateTxt').textContent = 'Completed';
+      later(function () { batch++; if (active) run(); }, 3200);
+    }
+    function stop() { timers.forEach(clearTimeout); timers = []; packets.forEach(function (p) { p.dot.remove(); }); packets = []; if (raf) cancelAnimationFrame(raf); raf = 0; }
+    geom();
+    if ('ResizeObserver' in window) new ResizeObserver(function () { geom(); }).observe(flow);
+    else window.addEventListener('resize', geom);
+    // logos load late and change node heights
+    flow.querySelectorAll('img').forEach(function (im) { if (!im.complete) im.addEventListener('load', geom); });
+    if (reduced || !('IntersectionObserver' in window)) {
+      reset(); st = { inv: TOTAL, apr: TOTAL, amt: 2840600, pay: TOTAL, paid: TOTAL, sum: 2840600, banks: [7, 5, 6, 6] }; render();
+      lvs.forEach(function (l) { l.classList.add('on'); });
+      $('apState').classList.add('done'); $('apStateTxt').textContent = 'Completed';
+      return;
+    }
+    reset();
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && !active) { active = true; run(); }
+        else if (!e.isIntersecting && active) { active = false; stop(); }
+      });
+    }, { threshold: 0.2 }).observe(win);
   })();
 
   // Theme switch
